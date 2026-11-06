@@ -1,0 +1,9 @@
+# Secrets: never commit real env files, only .env.example
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
