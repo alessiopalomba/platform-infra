@@ -41,7 +41,8 @@ Serve la GitHub CLI con un account amministratore del repository (`gh auth statu
 
 | Cosa | Repository pubblico | Repository privato (piano Free) |
 |---|---|---|
-| Cancellazione del branch dopo il merge, auto-merge, pulsante "Update branch" | sì | sì |
+| Cancellazione del branch dopo il merge, pulsante "Update branch" | sì | sì |
+| Auto-merge | sì | non disponibile (lo script lo chiede, GitHub lo lascia spento: visto su `template-spring-app` il 2026-11-06) |
 | Avvisi e aggiornamenti di sicurezza Dependabot | sì | sì |
 | Secret scanning con push protection, segnalazione privata delle vulnerabilità | sì | non disponibile |
 | CodeQL (default setup, suite estesa) | sì, dopo il primo push di codice | non disponibile |
