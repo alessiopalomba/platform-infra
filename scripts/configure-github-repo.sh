@@ -4,7 +4,8 @@
 # after changing its visibility. Safe to run more than once.
 #
 # Usage: bash scripts/configure-github-repo.sh <owner/repo>
-#   REQUIRED_CHECK  name of the CI job that must be green before merging (default: build)
+#   REQUIRED_CHECKS space-separated names of the CI jobs that must be green before merging
+#                   (default: "build pit", the CI build and the PIT mutation testing job of the template)
 #
 # Needs the GitHub CLI logged in as an admin of the repository (gh auth status).
 #
@@ -15,7 +16,7 @@
 set -euo pipefail
 
 REPO="${1:-}"
-REQUIRED_CHECK="${REQUIRED_CHECK:-build}"
+REQUIRED_CHECKS="${REQUIRED_CHECKS:-build pit}"
 GITHUB_ACTIONS_APP_ID=15368   # the GitHub Actions app, source of the required CI check
 RULESET_NAME="protect-main"
 
@@ -56,7 +57,12 @@ if ! gh api -X PATCH "repos/$REPO/code-scanning/default-setup" -f state=configur
     echo "  not enabled: CodeQL needs code in a supported language on the default branch. Run again after the first push."
 fi
 
-echo "- ruleset '$RULESET_NAME' on the default branch (PR only, check '$REQUIRED_CHECK' green, no force push, no deletion)"
+CHECKS_JSON=""
+for check in $REQUIRED_CHECKS; do
+    CHECKS_JSON+="${CHECKS_JSON:+, }{ \"context\": \"$check\", \"integration_id\": $GITHUB_ACTIONS_APP_ID }"
+done
+
+echo "- ruleset '$RULESET_NAME' on the default branch (PR only, checks '$REQUIRED_CHECKS' green, no force push, no deletion)"
 RULESET="$(cat <<JSON
 {
   "name": "$RULESET_NAME",
@@ -75,7 +81,7 @@ RULESET="$(cat <<JSON
         "required_review_thread_resolution": true } },
     { "type": "required_status_checks", "parameters": {
         "strict_required_status_checks_policy": false,
-        "required_status_checks": [ { "context": "$REQUIRED_CHECK", "integration_id": $GITHUB_ACTIONS_APP_ID } ] } }
+        "required_status_checks": [ $CHECKS_JSON ] } }
   ]
 }
 JSON
