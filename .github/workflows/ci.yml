@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check script syntax
+        run: for f in scripts/*.sh; do bash -n "$f"; done
       - name: Generate throwaway passwords
         run: |
           {

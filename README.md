@@ -28,3 +28,23 @@ Gli script in `postgres/init/` girano **solo al primo avvio**, quando il volume 
 Per un nuovo progetto: aggiungere uno script `NN-<progetto>.sh` sul modello di `10-hevy-insights.sh`, la sua password in `.env.example` e in `compose.yaml`, e una riga nella tabella sopra.
 Su un volume già esistente lo script non parte da solo: va eseguito a mano con
 `docker compose exec postgres bash /docker-entrypoint-initdb.d/NN-<progetto>.sh`.
+
+## Configurazione standard dei repository GitHub
+
+`scripts/configure-github-repo.sh` applica a un repository la configurazione decisa nell'ADR 0012 di `app-hevy-insights`. Un repository template copia i file, non le impostazioni: lo script va lanciato per ogni nuovo repository, e di nuovo se ne cambia la visibilità. Si può rilanciare senza problemi.
+
+```
+bash scripts/configure-github-repo.sh NoFortunateSon/<repository>
+```
+
+Serve la GitHub CLI con un account amministratore del repository (`gh auth status`). Con `REQUIRED_CHECK=<job>` si cambia il nome del job di CI obbligatorio (default `build`).
+
+| Cosa | Repository pubblico | Repository privato (piano Free) |
+|---|---|---|
+| Cancellazione del branch dopo il merge, auto-merge, pulsante "Update branch" | sì | sì |
+| Avvisi e aggiornamenti di sicurezza Dependabot | sì | sì |
+| Secret scanning con push protection, segnalazione privata delle vulnerabilità | sì | non disponibile |
+| CodeQL (default setup, suite estesa) | sì, dopo il primo push di codice | non disponibile |
+| Ruleset `protect-main`: solo PR, job `build` verde, niente force push né cancellazione | sì | non disponibile |
+
+Per i nuovi progetti Spring Boot si parte dal repository template `template-spring-app` (vedi il suo README).
