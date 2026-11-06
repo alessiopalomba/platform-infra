@@ -37,7 +37,7 @@ Su un volume già esistente lo script non parte da solo: va eseguito a mano con
 bash scripts/configure-github-repo.sh NoFortunateSon/<repository>
 ```
 
-Serve la GitHub CLI con un account amministratore del repository (`gh auth status`). Con `REQUIRED_CHECK=<job>` si cambia il nome del job di CI obbligatorio (default `build`).
+Serve la GitHub CLI con un account amministratore del repository (`gh auth status`). Con `REQUIRED_CHECKS="<job> <job>"` si cambiano i job di CI obbligatori, separati da spazi (default `build pit`: la build e il mutation testing del template; deciso da Alessio il 2026-11-07).
 
 | Cosa | Repository pubblico | Repository privato (piano Free) |
 |---|---|---|
@@ -46,6 +46,6 @@ Serve la GitHub CLI con un account amministratore del repository (`gh auth statu
 | Avvisi e aggiornamenti di sicurezza Dependabot | sì | sì |
 | Secret scanning con push protection, segnalazione privata delle vulnerabilità | sì | non disponibile |
 | CodeQL (default setup, suite estesa) | sì, dopo il primo push di codice | non disponibile |
-| Ruleset `protect-main`: solo PR, job `build` verde, niente force push né cancellazione | sì | non disponibile |
+| Ruleset `protect-main`: solo PR, job `build` e `pit` verdi, niente force push né cancellazione | sì | non disponibile |
 
 Per i nuovi progetti Spring Boot si parte dal repository template `template-spring-app` (vedi il suo README).
