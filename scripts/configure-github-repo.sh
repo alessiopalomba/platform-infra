@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applies the standard GitHub configuration to one repository (app-hevy-insights ADR 0012).
+# Applies the standard GitHub configuration to one repository (app-ghisa ADR 0012).
 # A template repository copies files, not settings: run this once for every new repository, and again
 # after changing its visibility. Safe to run more than once.
 #
