@@ -34,7 +34,7 @@ Su un volume già esistente lo script non parte da solo: va eseguito a mano con
 `scripts/configure-github-repo.sh` applica a un repository la configurazione decisa nell'ADR 0012 di `app-hevy-insights`. Un repository template copia i file, non le impostazioni: lo script va lanciato per ogni nuovo repository, e di nuovo se ne cambia la visibilità. Si può rilanciare senza problemi.
 
 ```
-bash scripts/configure-github-repo.sh NoFortunateSon/<repository>
+bash scripts/configure-github-repo.sh alessiopalomba/<repository>
 ```
 
 Serve la GitHub CLI con un account amministratore del repository (`gh auth status`). Con `REQUIRED_CHECKS="<job> <job>"` si cambiano i job di CI obbligatori, separati da spazi (default `build pit`: la build e il mutation testing del template; deciso da Alessio il 2026-11-07).
