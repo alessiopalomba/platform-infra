@@ -19,7 +19,7 @@ jobs:
         run: |
           {
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
-            echo "HEVY_INSIGHTS_DB_PASSWORD=$(openssl rand -hex 16)"
+            echo "GHISA_DB_PASSWORD=$(openssl rand -hex 16)"
           } > .env
       - name: Validate compose file
         run: docker compose config --quiet

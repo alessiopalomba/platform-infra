@@ -6,22 +6,22 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
-: "${HEVY_INSIGHTS_DB_PASSWORD:?HEVY_INSIGHTS_DB_PASSWORD is not set}"
+: "${GHISA_DB_PASSWORD:?GHISA_DB_PASSWORD is not set}"
 
 app_psql() {
-  docker compose exec -T -e PGPASSWORD="$HEVY_INSIGHTS_DB_PASSWORD" postgres \
-    psql -h localhost -U hevy_insights -tA -v ON_ERROR_STOP=1 "$@"
+  docker compose exec -T -e PGPASSWORD="$GHISA_DB_PASSWORD" postgres \
+    psql -h localhost -U ghisa -tA -v ON_ERROR_STOP=1 "$@"
 }
 
-echo "hevy_insights can connect to its database"
-test "$(app_psql -d hevy_insights -c 'select current_user')" = "hevy_insights"
+echo "ghisa can connect to its database"
+test "$(app_psql -d ghisa -c 'select current_user')" = "ghisa"
 
-echo "hevy_insights can create tables in its database"
-app_psql -d hevy_insights -c 'create table smoke_check (id int); drop table smoke_check;' > /dev/null
+echo "ghisa can create tables in its database"
+app_psql -d ghisa -c 'create table smoke_check (id int); drop table smoke_check;' > /dev/null
 
-echo "hevy_insights cannot connect to the postgres database"
+echo "ghisa cannot connect to the postgres database"
 if app_psql -d postgres -c 'select 1' > /dev/null 2>&1; then
-  echo "FAIL: hevy_insights reached the postgres database" >&2
+  echo "FAIL: ghisa reached the postgres database" >&2
   exit 1
 fi
 

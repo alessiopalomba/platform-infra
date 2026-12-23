@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-      HEVY_INSIGHTS_DB_PASSWORD: ${HEVY_INSIGHTS_DB_PASSWORD:?set HEVY_INSIGHTS_DB_PASSWORD in .env}
+      GHISA_DB_PASSWORD: ${GHISA_DB_PASSWORD:?set GHISA_DB_PASSWORD in .env}
     ports:
       # Localhost only: not reachable from the network.
       - "127.0.0.1:5432:5432"
