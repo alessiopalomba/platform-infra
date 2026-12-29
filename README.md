@@ -1,4 +1,7 @@
 # platform-infra
+
+[![CI](https://github.com/alessiopalomba/platform-infra/actions/workflows/ci.yml/badge.svg)](https://github.com/alessiopalomba/platform-infra/actions/workflows/ci.yml) ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ed) ![Postgres 18](https://img.shields.io/badge/Postgres%2018-4169e1)
+
 Docker compose condiviso, Kubernetes locale, CI riusabile
 
 ## Postgres locale
