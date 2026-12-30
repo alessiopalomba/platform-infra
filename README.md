@@ -56,4 +56,4 @@ Serve la GitHub CLI con un account amministratore del repository (`gh auth statu
 | CodeQL (default setup, suite estesa) | sì, dopo il primo push di codice | non disponibile |
 | Ruleset `protect-main`: solo PR, job `build` verde, niente force push né cancellazione | sì | non disponibile |
 
-Per i nuovi progetti Spring Boot si parte dal repository template `template-spring-app` (vedi il suo README).
+I nuovi progetti si creano con `scripts/new-project.sh` di `template-app` (repository privato); `template-spring-app` è archiviato.
