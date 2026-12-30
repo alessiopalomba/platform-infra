@@ -5,7 +5,7 @@
 #
 # Usage: bash scripts/configure-github-repo.sh <owner/repo>
 #   REQUIRED_CHECKS space-separated names of the CI jobs that must be green before merging
-#                   (default: "build pit", the CI build and the PIT mutation testing job of the template)
+#                   (default: "build", the CI build job; mutation testing does not run on pull requests)
 #
 # Needs the GitHub CLI logged in as an admin of the repository (gh auth status).
 #
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 REPO="${1:-}"
-REQUIRED_CHECKS="${REQUIRED_CHECKS:-build pit}"
+REQUIRED_CHECKS="${REQUIRED_CHECKS:-build}"
 GITHUB_ACTIONS_APP_ID=15368   # the GitHub Actions app, source of the required CI check
 RULESET_NAME="protect-main"
 
